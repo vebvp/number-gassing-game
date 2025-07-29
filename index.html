@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Ultimate Number Guessing Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Enhanced Rainbow Bubble Background -->
+    <div class="bubble-container">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+        <div class="bubble bubble-4"></div>
+        <div class="bubble bubble-5"></div>
+        <div class="bubble bubble-6"></div>
+        <div class="bubble bubble-7"></div>
+        <div class="bubble bubble-8"></div>
+        <div class="bubble bubble-9"></div>
+        <div class="bubble bubble-10"></div>
+        <div class="bubble bubble-11"></div>
+        <div class="bubble bubble-12"></div>
+    </div>
+
+    <!-- Particle System -->
+    <div class="particle-container" id="particleContainer"></div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <button class="fab fab-sound" id="soundToggle" title="Toggle Sound">
+            <i class="fas fa-volume-up"></i>
+        </button>
+        <button class="fab fab-theme" id="themeToggle" title="Change Theme">
+            <i class="fas fa-palette"></i>
+        </button>
+        <button class="fab fab-achievements" id="achievementsBtn" title="Achievements">
+            <i class="fas fa-trophy"></i>
+        </button>
+    </div>
+
+    <!-- Enhanced Status Popup -->
+    <div class="status-popup" id="statusPopup">
+        <div class="status-content">
+            <i class="status-icon" id="statusIcon"></i>
+            <span class="status-text" id="statusText"></span>
+        </div>
+    </div>
+
+    <!-- Achievement Popup -->
+    <div class="achievement-popup" id="achievementPopup">
+        <div class="achievement-content">
+            <div class="achievement-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="achievement-text">
+                <h3 id="achievementTitle">Achievement Unlocked!</h3>
+                <p id="achievementDesc">You've earned a new achievement!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Landing Page -->
+    <div class="container" id="landingPage">
+        <div class="glass-card landing-card">
+            <div class="game-logo">
+                <div class="logo-circle">
+                    <i class="fas fa-dice"></i>
+                </div>
+            </div>
+            
+            <h1 class="title">🎯 Ultimate Number Guessing</h1>
+            <p class="subtitle">Master the art of deduction and become a legend!</p>
+            
+            <div class="input-section">
+                <label for="playerName" class="input-label">
+                    <i class="fas fa-user"></i> Enter Your Name
+                </label>
+                <input type="text" id="playerName" class="name-input" placeholder="Your legendary name..." maxlength="20">
+            </div>
+
+            <div class="difficulty-section">
+                <label class="input-label">
+                    <i class="fas fa-cog"></i> Select Difficulty
+                </label>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-difficulty="easy" data-range="1-50">
+                        <i class="fas fa-baby"></i>
+                        <span>Easy</span>
+                        <small>1-50</small>
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="medium" data-range="1-100">
+                        <i class="fas fa-user"></i>
+                        <span>Medium</span>
+                        <small>1-100</small>
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="hard" data-range="1-200">
+                        <i class="fas fa-fire"></i>
+                        <span>Hard</span>
+                        <small>1-200</small>
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="extreme" data-range="1-500">
+                        <i class="fas fa-skull"></i>
+                        <span>Extreme</span>
+                        <small>1-500</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="rules-section">
+                <h3 class="rules-title">
+                    <i class="fas fa-book"></i> How to Play
+                </h3>
+                <div class="rules-content">
+                    <div class="rule-item">
+                        <span class="rule-number">1</span>
+                        <span class="rule-text">I'll think of a number in your chosen range</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">2</span>
+                        <span class="rule-text">You have unlimited guesses to find it</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">3</span>
+                        <span class="rule-text">I'll give you hints: "Too high" or "Too low"</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">4</span>
+                        <span class="rule-text">Try to guess in as few attempts as possible!</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">5</span>
+                        <span class="rule-text">Unlock achievements and climb the leaderboard!</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="start-btn" id="startBtn">
+                <i class="fas fa-rocket"></i> Start Adventure!
+            </button>
+        </div>
+    </div>
+
+    <!-- Enhanced Game Screen -->
+    <div class="container hidden" id="gameScreen">
+        <div class="glass-card game-card">
+            <div class="game-header">
+                <div class="game-info">
+                    <h2 class="game-title">
+                        <i class="fas fa-gamepad"></i> Game On!
+                    </h2>
+                    <div class="difficulty-badge" id="currentDifficulty">
+                        <i class="fas fa-fire"></i> Hard
+                    </div>
+                </div>
+                <div class="player-info">
+                    <span class="player-name" id="currentPlayerName">
+                        <i class="fas fa-user"></i> Player
+                    </span>
+                    <div class="stats">
+                        <span class="attempts">
+                            <i class="fas fa-crosshairs"></i> Attempts: <span id="attemptCount">0</span>
+                        </span>
+                        <span class="timer">
+                            <i class="fas fa-clock"></i> Time: <span id="gameTimer">00:00</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="range-display" id="rangeDisplay">Range: 1-100</div>
+                </div>
+
+                <div class="guess-section">
+                    <label for="guessInput" class="guess-label">
+                        <i class="fas fa-bullseye"></i> Enter your guess
+                    </label>
+                    <div class="input-group">
+                        <input type="number" id="guessInput" class="guess-input" min="1" max="100" placeholder="Your guess...">
+                        <button class="guess-btn" id="guessBtn">
+                            <i class="fas fa-search"></i> Guess!
+                        </button>
+                    </div>
+                </div>
+
+                <div class="feedback-section">
+                    <div class="feedback-box" id="feedbackBox">
+                        <div class="feedback-icon" id="feedbackIcon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <p class="feedback-text" id="feedbackText">I'm thinking of a number...</p>
+                    </div>
+                </div>
+
+                <div class="hint-section" id="hintSection">
+                    <div class="hint-box">
+                        <i class="fas fa-lightbulb"></i>
+                        <span id="hintText">Use binary search for faster results!</span>
+                    </div>
+                </div>
+
+                <div class="game-actions">
+                    <button class="reset-btn" id="resetBtn">
+                        <i class="fas fa-redo"></i> New Game
+                    </button>
+                    <button class="leaderboard-btn" id="showLeaderboardBtn">
+                        <i class="fas fa-trophy"></i> Leaderboard
+                    </button>
+                    <button class="hint-btn" id="hintBtn">
+                        <i class="fas fa-lightbulb"></i> Get Hint
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Leaderboard Screen -->
+    <div class="container hidden" id="leaderboardScreen">
+        <div class="glass-card leaderboard-card">
+            <div class="leaderboard-header">
+                <h2 class="leaderboard-title">
+                    <i class="fas fa-crown"></i> Hall of Fame
+                </h2>
+                <div class="leaderboard-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="easy">Easy</button>
+                    <button class="filter-btn" data-filter="medium">Medium</button>
+                    <button class="filter-btn" data-filter="hard">Hard</button>
+                    <button class="filter-btn" data-filter="extreme">Extreme</button>
+                </div>
+                <button class="back-btn" id="backToGameBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Game
+                </button>
+            </div>
+
+            <div class="leaderboard-content">
+                <div class="leaderboard-list" id="leaderboardList">
+                    <!-- Leaderboard entries will be populated here -->
+                </div>
+            </div>
+
+            <div class="leaderboard-actions">
+                <button class="clear-leaderboard-btn" id="clearLeaderboardBtn">
+                    <i class="fas fa-trash"></i> Clear Leaderboard
+                </button>
+                <button class="export-btn" id="exportBtn">
+                    <i class="fas fa-download"></i> Export Scores
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements Screen -->
+    <div class="container hidden" id="achievementsScreen">
+        <div class="glass-card achievements-card">
+            <div class="achievements-header">
+                <h2 class="achievements-title">
+                    <i class="fas fa-medal"></i> Achievements
+                </h2>
+                <button class="back-btn" id="backFromAchievements">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+            </div>
+            
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Achievements will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Settings</h3>
+                <button class="modal-close" id="closeSettings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label>Sound Effects</label>
+                    <input type="checkbox" id="soundToggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>Particle Effects</label>
+                    <input type="checkbox" id="particleToggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>Animations</label>
+                    <input type="checkbox" id="animationToggle" checked>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
